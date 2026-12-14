@@ -419,8 +419,18 @@ footer.principal .placeholder-widget::after { color: rgba(var(--blanco-rgb), .75
   display: grid; gap: 16px;
 }
 @media (min-width: 720px) {
-  .demo-destacada { grid-template-columns: 1.3fr 1fr; align-items: center; }
+  .demo-destacada { grid-template-columns: minmax(240px, 300px) 1fr; align-items: start; gap: 28px; }
 }
+.demo-destacada__video .demo-marco { max-width: 300px; }
+.demo-destacada__nota { font-size: .85rem; color: var(--slate); text-align: center; margin-top: 6px; }
+.demo-destacada__rubro {
+  display: inline-block; margin-left: 8px; font-size: .8rem; font-weight: 700;
+  color: var(--slate); text-transform: uppercase; letter-spacing: .03em;
+}
+.demo-destacada__problema { font-weight: 700; color: var(--teal-dark); }
+.demo-destacada__puntos { margin: 4px 0 14px; padding-left: 1.2em; }
+.demo-destacada__puntos li { margin-bottom: 6px; }
+.demo-destacada__puntos li::marker { color: var(--magenta); }
 .demo-destacada__etiqueta {
   display: inline-block; background: var(--magenta); color: var(--blanco);
   font-family: var(--font-titulos); font-size: .8rem; font-weight: 600;
@@ -677,7 +687,7 @@ footer.principal .placeholder-widget::after { color: rgba(var(--blanco-rgb), .75
         <p class="galeria-aviso" data-i18n="galeria_aviso">Demos construidas con datos ficticios para mostrar cómo funciona cada herramienta. La versión para tu negocio se arma con tus datos y tus herramientas.</p>
 
         <!-- 5A: demo destacada -->
-        <div id="demo-destacada"></div>
+        <div id="demo-destacada" class="demo-destacada"></div>
 
         <!-- 5B: filtros + grilla -->
         <div class="galeria-filtros" id="galeria-filtros" role="tablist"></div>
@@ -1386,12 +1396,34 @@ document.addEventListener('keydown', function (evento) {
    Buscá VIDEO_ID_AQUI en este archivo para completarlos.
    ============================================================ */
 var demoDestacada = {
-  videoId: 'kbbEe-wkZTE', // turnero médico
-  titulo: { es: 'Turnos online con historia clínica', en: 'Online appointments with medical records' },
-  desc: { es: 'Reserva de turnos y acceso a la historia clínica, todo online.', en: 'Appointment booking and medical record access, all online.' }
+  videoId: 'XNqVViZpbkU', // COTEJO (Short vertical)
+  rubro: { es: 'Estudios jurídicos', en: 'Law firms' },
+  titulo: { es: 'COTEJO: jurisprudencia y doctrina con doble control', en: 'COTEJO: case law and legal scholarship, checked twice' },
+  problema: { es: 'Citar un fallo que no existe ya les trajo problemas a abogados frente a tribunales argentinos. Que el buscador sea rápido importa poco si después hay que revisar cada cita igual.',
+              en: "Citing a ruling that doesn't exist has already put lawyers in trouble before Argentine courts. A fast search engine doesn't help much if every citation still has to be checked by hand." },
+  desc: { es: 'Hay plataformas que verifican sus resultados con un segundo modelo. COTEJO separa el trabajo en dos agentes que no se conocen. Uno busca en SAIJ, en la Corte Suprema y en JUBA. El otro no ve cómo se hizo la búsqueda: abre cada fallo en la fuente oficial y compara el pasaje palabra por palabra. Al final decide un abogado del estudio. El botón "Validar" se habilita recién cuando abrió el link y declaró que cotejó el pasaje y que el criterio sigue vigente. Si no está validado, no sale.',
+          en: "Some platforms check their results with a second model. COTEJO splits the work between two agents that never see each other's work. One searches SAIJ, the Supreme Court and JUBA. The other doesn't see how the search was run: it opens each ruling at the official source and compares the passage word for word. Then a lawyer at the firm decides. The \"Validate\" button only unlocks after they open the link and confirm that they checked the passage and that the holding is still good law. If it isn't validated, it doesn't go out." },
+  puntos: {
+    es: ['Consulta las fuentes oficiales en el momento, no una copia guardada.',
+         'Queda registrado quién validó cada cita y cuándo.',
+         'La cita sale armada en Word, lista para el escrito.',
+         'Funciona dentro de la cuenta de Claude del propio estudio. Los casos no se suben a una plataforma de terceros.'],
+    en: ['Queries the official sources live, not a stored copy.',
+         'Logs who validated each citation and when.',
+         'Delivers the citation formatted in Word, ready for the brief.',
+         "Runs inside the firm's own Claude account. Case files are never uploaded to a third-party platform."]
+  },
+  tarea: { es: 'Buscar en tres sitios oficiales, copiar el fallo y armar la cita a mano.', en: 'Searching three official sites, copying the ruling and formatting the citation by hand.' },
+  sirve: { es: 'Departamentos legales de empresas y abogados independientes', en: 'In-house legal departments and solo practitioners' },
+  notaVideo: { es: '', en: 'Video in Spanish.' }
 };
 
 var catalogoDemos = [
+  { id: 'turnero-historia', filtro: 'agenda', videoId: 'kbbEe-wkZTE',
+    titulo: { es: 'Turnos online con historia clínica', en: 'Online appointments with medical records' },
+    problema: { es: 'Los turnos se piden por teléfono y la historia clínica está en otro lado.', en: 'Appointments are booked by phone and the medical record lives somewhere else.' },
+    tarea: { es: 'Anotar cada turno a mano y buscar la historia del paciente antes de atenderlo.', en: "Writing down each booking by hand and digging up the patient's record before the visit." },
+    sirve: { es: 'Consultorios, kinesiología, psicología, odontología', en: 'Medical practices, physiotherapy, psychology, dentistry' } },
   { id: 'whatsapp-turnos', filtro: 'agenda', videoId: 'gAveoRxFgJc',
     titulo: { es: 'Turnos por WhatsApp sin atender el teléfono', en: 'WhatsApp bookings without answering the phone' },
     problema: { es: 'El teléfono no para de sonar solo para agendar un turno.', en: "The phone won't stop ringing just to book an appointment." },
@@ -1497,11 +1529,24 @@ function renderDestacada() {
   var lang = idiomaActualGaleria();
   var pendiente = lang === 'en' ? 'Video pending' : 'Video pendiente';
   var etiqueta = lang === 'en' ? 'Featured' : 'Destacada';
+  var tareaLabel = lang === 'en' ? 'Task it replaces:' : 'Tarea que reemplaza:';
+  var sirveLabel = lang === 'en' ? 'Also works for:' : 'Sirve también para:';
+  var d = demoDestacada;
+  var nota = d.notaVideo && d.notaVideo[lang] ? '<p class="demo-destacada__nota">' + d.notaVideo[lang] + '</p>' : '';
   document.getElementById('demo-destacada').innerHTML =
-    '<span class="demo-destacada__etiqueta">' + etiqueta + '</span>' +
-    marcoVideoHTML(demoDestacada.videoId, demoDestacada.titulo[lang], pendiente) +
-    '<h3 class="demo-destacada__titulo">' + demoDestacada.titulo[lang] + '</h3>' +
-    '<p>' + demoDestacada.desc[lang] + '</p>';
+    '<div class="demo-destacada__video">' +
+      marcoVideoHTML(d.videoId, d.titulo[lang], pendiente) + nota +
+    '</div>' +
+    '<div class="demo-destacada__texto">' +
+      '<span class="demo-destacada__etiqueta">' + etiqueta + '</span>' +
+      (d.rubro ? '<span class="demo-destacada__rubro">' + d.rubro[lang] + '</span>' : '') +
+      '<h3 class="demo-destacada__titulo">' + d.titulo[lang] + '</h3>' +
+      (d.problema ? '<p class="demo-destacada__problema">' + d.problema[lang] + '</p>' : '') +
+      '<p>' + d.desc[lang] + '</p>' +
+      (d.puntos ? '<ul class="demo-destacada__puntos">' + d.puntos[lang].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
+      (d.tarea ? '<p class="demo-card__meta"><strong>' + tareaLabel + '</strong> ' + d.tarea[lang] + '</p>' : '') +
+      (d.sirve ? '<p class="demo-card__meta"><strong>' + sirveLabel + '</strong> ' + d.sirve[lang] + '</p>' : '') +
+    '</div>';
 }
 
 function renderFiltros() {
@@ -1841,6 +1886,11 @@ function indiceBuscador() {
   var deDemos = (typeof catalogoDemos !== 'undefined' ? catalogoDemos : []).map(function (d) {
     return { titulo: d.titulo[lang], resumen: d.sirve[lang], link: '#sistemas-galeria' };
   });
+  if (typeof demoDestacada !== 'undefined' && demoDestacada.problema) {
+    deDemos.unshift({ titulo: demoDestacada.titulo[lang],
+      resumen: (lang === 'en' ? 'Case law search, ' : 'Búsqueda de jurisprudencia, ') + demoDestacada.sirve[lang],
+      link: '#sistemas-galeria' });
+  }
   var dePosts = posts.map(function (p) {
     var link = (lang === 'en' && p.link_en) ? p.link_en : p.link;
     return { titulo: p.titulo[lang], resumen: p.resumen[lang], link: link };
