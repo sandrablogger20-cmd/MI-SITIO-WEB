@@ -463,6 +463,15 @@ footer.principal .placeholder-widget::after { color: rgba(var(--blanco-rgb), .75
 .demo-card__meta { font-size: .85rem; color: var(--slate); margin-bottom: 2px; }
 .demo-card__meta strong { color: var(--navy); }
 
+/* Landing pages (dic 2026) */
+.landing-card { display: flex; flex-direction: column; border-top: 3px solid var(--teal); }
+.landing-card .demo-card__cuerpo { display: flex; flex-direction: column; flex: 1; }
+.landing-card__link {
+  margin-top: auto; align-self: flex-start; color: var(--magenta); font-weight: 700;
+  text-decoration: none; border-bottom: 1px solid currentColor; padding-top: 10px;
+}
+.landing-card__link:hover, .landing-card__link:focus-visible { color: var(--magenta-vivo); }
+
 .btn-ver-todas {
   display: block; margin: 20px auto 0;
   background: transparent; border: 1px solid var(--teal); color: var(--teal-dark);
@@ -693,6 +702,35 @@ footer.principal .placeholder-widget::after { color: rgba(var(--blanco-rgb), .75
         <div class="galeria-filtros" id="galeria-filtros" role="tablist"></div>
         <div class="galeria-grid" id="galeria-grid"></div>
         <button class="btn-ver-todas" id="btn-ver-todas-demos" hidden></button>
+      </div>
+
+      <!-- Landing pages (dic 2026): rubro + link, sin nombre del cliente -->
+      <div class="bloque" id="sistemas-landings">
+        <h3 data-i18n="landings_h3">Landing pages</h3>
+        <p data-i18n="landings_p">Una sola página con un solo trabajo: que quien llega desde tu Instagram o tu tarjeta entienda qué hacés y te escriba. Me encargo del diseño, los textos, la versión bilingüe y el formulario de contacto.</p>
+        <div class="galeria-grid">
+          <article class="demo-card landing-card">
+            <div class="demo-card__cuerpo">
+              <h4 class="demo-card__titulo" data-i18n="landing_1_titulo">Estudio de arquitectura · Buenos Aires</h4>
+              <p class="demo-card__problema" data-i18n="landing_1_desc">Obras destacadas y formulario de consulta según el tipo de proyecto.</p>
+              <a class="landing-card__link" href="https://alebobro.netlify.app/" target="_blank" rel="noopener" data-i18n="landing_ver">Ver landing ↗</a>
+            </div>
+          </article>
+          <article class="demo-card landing-card">
+            <div class="demo-card__cuerpo">
+              <h4 class="demo-card__titulo" data-i18n="landing_2_titulo">Consultora de sueño infantil · Los Ángeles</h4>
+              <p class="demo-card__problema" data-i18n="landing_2_desc">Bilingüe, con paquetes de servicio y testimonios en video.</p>
+              <a class="landing-card__link" href="https://sandraibarraza-alt.github.io/LANDING-PAGE-NARELLA/" target="_blank" rel="noopener" data-i18n="landing_ver">Ver landing ↗</a>
+            </div>
+          </article>
+          <article class="demo-card landing-card">
+            <div class="demo-card__cuerpo">
+              <h4 class="demo-card__titulo" data-i18n="landing_3_titulo">Calm Growth Hub · proyecto propio</h4>
+              <p class="demo-card__problema" data-i18n="landing_3_desc">Crianza consciente: libros, canal infantil y recursos gratis a cambio del email.</p>
+              <a class="landing-card__link" href="https://calmgrowthstudio.netlify.app/" target="_blank" rel="noopener" data-i18n="landing_ver">Ver landing ↗</a>
+            </div>
+          </article>
+        </div>
       </div>
 
       <!-- Fase 5.5 (v5): por qué trabajar conmigo — placeholder -->
@@ -1016,6 +1054,15 @@ var i18n = {
     ph_autodiag_sistemas: "Autodiagnóstico — Perfil A (Fase 13)",
     ph_galeria: "Galería de demos (Fase 5)",
     galeria_aviso: "Demos construidas con datos ficticios para mostrar cómo funciona cada herramienta. La versión para tu negocio se arma con tus datos y tus herramientas.",
+    landings_h3: "Landing pages",
+    landings_p: "Una sola página con un solo trabajo: que quien llega desde tu Instagram o tu tarjeta entienda qué hacés y te escriba. Me encargo del diseño, los textos, la versión bilingüe y el formulario de contacto.",
+    landing_ver: "Ver landing ↗",
+    landing_1_titulo: "Estudio de arquitectura · Buenos Aires",
+    landing_1_desc: "Obras destacadas y formulario de consulta según el tipo de proyecto.",
+    landing_2_titulo: "Consultora de sueño infantil · Los Ángeles",
+    landing_2_desc: "Bilingüe, con paquetes de servicio y testimonios en video.",
+    landing_3_titulo: "Calm Growth Hub · proyecto propio",
+    landing_3_desc: "Crianza consciente: libros, canal infantil y recursos gratis a cambio del email.",
     porque_h3: "Por qué trabajar conmigo",
     porque_1_titulo: "Uso las herramientas que ya tenés",
     porque_1_desc: "No hace falta migrar de sistema ni comprar licencias nuevas — el sistema se arma sobre lo que tu negocio ya usa.",
@@ -1149,6 +1196,15 @@ var i18n = {
     ph_autodiag_sistemas: "Self-assessment — Profile A (Phase 13)",
     ph_galeria: "Demo gallery (Phase 5)",
     galeria_aviso: "Demos built with fictional data to show how each tool works. Your version gets built with your own data and tools.",
+    landings_h3: "Landing pages",
+    landings_p: "One page with one job: someone arrives from your Instagram or business card, gets what you do, and reaches out. I handle design, copy, the bilingual version and the contact form.",
+    landing_ver: "View landing ↗",
+    landing_1_titulo: "Architecture studio · Buenos Aires",
+    landing_1_desc: "Featured work and an inquiry form sorted by project type.",
+    landing_2_titulo: "Pediatric sleep consultancy · Los Angeles",
+    landing_2_desc: "Bilingual, with service packages and video testimonials.",
+    landing_3_titulo: "Calm Growth Hub · my own project",
+    landing_3_desc: "Mindful parenting: books, a kids' channel, and free resources in exchange for an email.",
     porque_h3: "Why work with me",
     porque_1_titulo: "I use the tools you already have",
     porque_1_desc: "No need to switch systems or buy new licenses — everything is built on top of what your business already uses.",
@@ -1895,7 +1951,10 @@ function indiceBuscador() {
     var link = (lang === 'en' && p.link_en) ? p.link_en : p.link;
     return { titulo: p.titulo[lang], resumen: p.resumen[lang], link: link };
   });
-  return dePosts.concat(deDemos);
+  var deLandings = ['landing_1', 'landing_2', 'landing_3'].map(function (k) {
+    return { titulo: 'Landing page — ' + i18n[lang][k + '_titulo'], resumen: i18n[lang][k + '_desc'], link: '#sistemas-landings' };
+  });
+  return dePosts.concat(deDemos, deLandings);
 }
 
 function inicializarBuscador() {
