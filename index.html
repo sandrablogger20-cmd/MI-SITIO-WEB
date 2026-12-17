@@ -211,6 +211,18 @@ main { padding-top: var(--alto-header); }
 .tab-perfil:hover, .tab-perfil.activo {
   border-color: var(--teal); background: rgba(var(--teal-rgb), .18);
 }
+/* Tarjeta con dos destinos (dic 2026): Sistemas de IA y Landing pages */
+.tab-perfil__botones {
+  display: flex; flex-direction: column; gap: 8px; margin-top: 14px;
+}
+@media (min-width: 420px) { .tab-perfil__botones { flex-direction: row; } }
+.tab-perfil__btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+  border: 1px solid var(--teal); border-radius: var(--radio);
+  padding: 10px 12px; color: var(--blanco); text-decoration: none;
+  font-family: var(--font-titulos); font-weight: 600; font-size: .95rem;
+}
+.tab-perfil__btn:hover, .tab-perfil__btn:focus-visible, .tab-perfil__btn.activo { background: var(--teal); }
 
 .btn-cta {
   display: inline-block;
@@ -609,10 +621,14 @@ footer.principal .placeholder-widget::after { color: rgba(var(--blanco-rgb), .75
       <p class="subtitulo" data-i18n="hero_subtitulo">Dos formas de ayudarte: sistemas de IA para tu pyme o profesión, y asesoría en comercio exterior y OMC.</p>
 
       <nav class="selector-perfil" aria-label="Selector de perfil">
-        <a class="tab-perfil" href="#sistemas">
+        <div class="tab-perfil tab-perfil--doble" data-secciones="sistemas landings">
           <strong data-i18n="hero_tab_sistemas_titulo">Tengo una pyme o ejerzo una profesión</strong>
           <span data-i18n="hero_tab_sistemas_desc">Sistemas de IA que sacan tareas repetitivas de encima — turnos, caja, stock, clientes, formularios, escritos.</span>
-        </a>
+          <div class="tab-perfil__botones">
+            <a class="tab-perfil__btn" href="#sistemas" data-i18n="hero_btn_sistemas">Sistemas de IA →</a>
+            <a class="tab-perfil__btn" href="#landings" data-i18n="hero_btn_landings">Landing pages con IA integrada →</a>
+          </div>
+        </div>
         <a class="tab-perfil" href="#omc">
           <strong data-i18n="hero_tab_omc_titulo">Comercio exterior / OMC</strong>
           <span data-i18n="hero_tab_omc_desc">Capacitación y asesoría técnica en los tres acuerdos de defensa comercial de la OMC.</span>
@@ -702,35 +718,6 @@ footer.principal .placeholder-widget::after { color: rgba(var(--blanco-rgb), .75
         <div class="galeria-filtros" id="galeria-filtros" role="tablist"></div>
         <div class="galeria-grid" id="galeria-grid"></div>
         <button class="btn-ver-todas" id="btn-ver-todas-demos" hidden></button>
-      </div>
-
-      <!-- Landing pages (dic 2026): rubro + link, sin nombre del cliente -->
-      <div class="bloque" id="sistemas-landings">
-        <h3 data-i18n="landings_h3">Landing pages</h3>
-        <p data-i18n="landings_p">Una sola página con un solo trabajo: que quien llega desde tu Instagram o tu tarjeta entienda qué hacés y te escriba. Me encargo del diseño, los textos, la versión bilingüe y el formulario de contacto.</p>
-        <div class="galeria-grid">
-          <article class="demo-card landing-card">
-            <div class="demo-card__cuerpo">
-              <h4 class="demo-card__titulo" data-i18n="landing_1_titulo">Estudio de arquitectura · Buenos Aires</h4>
-              <p class="demo-card__problema" data-i18n="landing_1_desc">Obras destacadas y formulario de consulta según el tipo de proyecto.</p>
-              <a class="landing-card__link" href="https://alebobro.netlify.app/" target="_blank" rel="noopener" data-i18n="landing_ver">Ver landing ↗</a>
-            </div>
-          </article>
-          <article class="demo-card landing-card">
-            <div class="demo-card__cuerpo">
-              <h4 class="demo-card__titulo" data-i18n="landing_2_titulo">Consultora de sueño infantil · Los Ángeles</h4>
-              <p class="demo-card__problema" data-i18n="landing_2_desc">Bilingüe, con paquetes de servicio y testimonios en video.</p>
-              <a class="landing-card__link" href="https://sandraibarraza-alt.github.io/LANDING-PAGE-NARELLA/" target="_blank" rel="noopener" data-i18n="landing_ver">Ver landing ↗</a>
-            </div>
-          </article>
-          <article class="demo-card landing-card">
-            <div class="demo-card__cuerpo">
-              <h4 class="demo-card__titulo" data-i18n="landing_3_titulo">Calm Growth Hub · proyecto propio</h4>
-              <p class="demo-card__problema" data-i18n="landing_3_desc">Crianza consciente: libros, canal infantil y recursos gratis a cambio del email.</p>
-              <a class="landing-card__link" href="https://calmgrowthstudio.netlify.app/" target="_blank" rel="noopener" data-i18n="landing_ver">Ver landing ↗</a>
-            </div>
-          </article>
-        </div>
       </div>
 
       <!-- Fase 5.5 (v5): por qué trabajar conmigo — placeholder -->
@@ -831,6 +818,55 @@ footer.principal .placeholder-widget::after { color: rgba(var(--blanco-rgb), .75
           <summary data-i18n="sistemas_faq_q8">¿De quién es lo que armás?</summary>
           <p data-i18n="sistemas_faq_a8">Depende del sistema: algunos se entregan completos, con código y accesos, y podés seguir por tu cuenta o con otro proveedor. Otros se ofrecen como servicio con abono sobre una plantilla mía. Te digo cuál es cuál antes de empezar, no después.</p>
         </details>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="contenedor cta-puente">
+    <a href="#" class="btn-cta" data-abrir-calendario data-i18n="cta_agendar">Agendá 20 minutos</a>
+  </div>
+
+  <!-- ============================================================
+       LANDING PAGES CON IA INTEGRADA (dic 2026) — rubro + link, sin nombre del cliente
+       ============================================================ -->
+  <section class="seccion-perfil" id="landings" aria-labelledby="landings-titulo">
+    <div class="contenedor">
+
+      <div class="encabezado-perfil">
+        <h2 id="landings-titulo" data-i18n="landings_h2">Landing pages con IA integrada</h2>
+      </div>
+
+      <div class="bloque">
+        <p data-i18n="landings_p">Una sola página con un solo trabajo: que quien llega desde tu Instagram o tu tarjeta entienda qué hacés y te escriba. Me encargo del diseño, los textos, la versión bilingüe y el formulario de contacto.</p>
+        <p data-i18n="landings_ia_p">Y si te sirve, le sumo IA para que la consulta no dependa de que estés mirando el teléfono: un formulario que ordena los pedidos por tipo, un chat que responde las preguntas de siempre o la reserva de turnos.</p>
+      </div>
+
+      <div class="bloque">
+        <h3 data-i18n="landings_ejemplos_h3">Algunas ya publicadas</h3>
+        <div class="galeria-grid">
+          <article class="demo-card landing-card">
+            <div class="demo-card__cuerpo">
+              <h4 class="demo-card__titulo" data-i18n="landing_1_titulo">Estudio de arquitectura · Buenos Aires</h4>
+              <p class="demo-card__problema" data-i18n="landing_1_desc">Obras destacadas y formulario de consulta según el tipo de proyecto.</p>
+              <a class="landing-card__link" href="https://alebobro.netlify.app/" target="_blank" rel="noopener" data-i18n="landing_ver">Ver landing ↗</a>
+            </div>
+          </article>
+          <article class="demo-card landing-card">
+            <div class="demo-card__cuerpo">
+              <h4 class="demo-card__titulo" data-i18n="landing_2_titulo">Consultora de sueño infantil · Los Ángeles</h4>
+              <p class="demo-card__problema" data-i18n="landing_2_desc">Bilingüe, con paquetes de servicio y testimonios en video.</p>
+              <a class="landing-card__link" href="https://sandraibarraza-alt.github.io/LANDING-PAGE-NARELLA/" target="_blank" rel="noopener" data-i18n="landing_ver">Ver landing ↗</a>
+            </div>
+          </article>
+          <article class="demo-card landing-card">
+            <div class="demo-card__cuerpo">
+              <h4 class="demo-card__titulo" data-i18n="landing_3_titulo">Calm Growth Hub · proyecto propio</h4>
+              <p class="demo-card__problema" data-i18n="landing_3_desc">Crianza consciente: libros, canal infantil y recursos gratis a cambio del email.</p>
+              <a class="landing-card__link" href="https://calmgrowthstudio.netlify.app/" target="_blank" rel="noopener" data-i18n="landing_ver">Ver landing ↗</a>
+            </div>
+          </article>
+        </div>
       </div>
 
     </div>
@@ -1009,6 +1045,8 @@ var i18n = {
     hero_subtitulo: "Dos formas de ayudarte: sistemas de IA para tu pyme o profesión, y asesoría en comercio exterior y OMC.",
     hero_tab_sistemas_titulo: "Tengo una pyme o ejerzo una profesión",
     hero_tab_sistemas_desc: "Sistemas de IA que sacan tareas repetitivas de encima — turnos, caja, stock, clientes, formularios, escritos.",
+    hero_btn_sistemas: "Sistemas de IA →",
+    hero_btn_landings: "Landing pages con IA integrada →",
     hero_tab_omc_titulo: "Comercio exterior / OMC",
     hero_tab_omc_desc: "Capacitación y asesoría técnica en los tres acuerdos de defensa comercial de la OMC.",
     cta_agendar: "Agendá 20 minutos",
@@ -1054,7 +1092,9 @@ var i18n = {
     ph_autodiag_sistemas: "Autodiagnóstico — Perfil A (Fase 13)",
     ph_galeria: "Galería de demos (Fase 5)",
     galeria_aviso: "Demos construidas con datos ficticios para mostrar cómo funciona cada herramienta. La versión para tu negocio se arma con tus datos y tus herramientas.",
-    landings_h3: "Landing pages",
+    landings_h2: "Landing pages con IA integrada",
+    landings_ejemplos_h3: "Algunas ya publicadas",
+    landings_ia_p: "Y si te sirve, le sumo IA para que la consulta no dependa de que estés mirando el teléfono: un formulario que ordena los pedidos por tipo, un chat que responde las preguntas de siempre o la reserva de turnos.",
     landings_p: "Una sola página con un solo trabajo: que quien llega desde tu Instagram o tu tarjeta entienda qué hacés y te escriba. Me encargo del diseño, los textos, la versión bilingüe y el formulario de contacto.",
     landing_ver: "Ver landing ↗",
     landing_1_titulo: "Estudio de arquitectura · Buenos Aires",
@@ -1151,6 +1191,8 @@ var i18n = {
     hero_subtitulo: "Two ways I can help: AI systems for your business or profession, and trade/WTO advisory.",
     hero_tab_sistemas_titulo: "I run a small business or professional practice",
     hero_tab_sistemas_desc: "AI systems that take repetitive tasks off your plate — bookings, cash register, stock, clients, forms, filings.",
+    hero_btn_sistemas: "AI systems →",
+    hero_btn_landings: "Landing pages with built-in AI →",
     hero_tab_omc_titulo: "International Trade / WTO",
     hero_tab_omc_desc: "Training and technical advisory on the WTO's three trade defense agreements.",
     cta_agendar: "Book 20 minutes",
@@ -1196,7 +1238,9 @@ var i18n = {
     ph_autodiag_sistemas: "Self-assessment — Profile A (Phase 13)",
     ph_galeria: "Demo gallery (Phase 5)",
     galeria_aviso: "Demos built with fictional data to show how each tool works. Your version gets built with your own data and tools.",
-    landings_h3: "Landing pages",
+    landings_h2: "Landing pages with built-in AI",
+    landings_ejemplos_h3: "A few already live",
+    landings_ia_p: "And if it helps, I add AI so inquiries don't depend on you watching your phone: a form that sorts requests by type, a chat that answers the usual questions, or appointment booking.",
     landings_p: "One page with one job: someone arrives from your Instagram or business card, gets what you do, and reaches out. I handle design, copy, the bilingual version and the contact form.",
     landing_ver: "View landing ↗",
     landing_1_titulo: "Architecture studio · Buenos Aires",
@@ -1406,13 +1450,19 @@ btnBuscar.addEventListener('click', function () {
 // Selector de perfil: marca como "activo" el tab correspondiente
 // a la sección visible (mejora de usabilidad, no imprescindible).
 var tabs = document.querySelectorAll('.tab-perfil');
-var secciones = ['sistemas', 'omc'].map(function (id) { return document.getElementById(id); });
+var botonesTab = document.querySelectorAll('.tab-perfil__btn');
+var secciones = ['sistemas', 'landings', 'omc'].map(function (id) { return document.getElementById(id); });
 if ('IntersectionObserver' in window) {
   var observador = new IntersectionObserver(function (entradas) {
     entradas.forEach(function (entrada) {
       if (entrada.isIntersecting) {
+        var id = entrada.target.id;
         tabs.forEach(function (tab) {
-          tab.classList.toggle('activo', tab.getAttribute('href') === '#' + entrada.target.id);
+          var destinos = (tab.getAttribute('data-secciones') || '').split(' ');
+          tab.classList.toggle('activo', tab.getAttribute('href') === '#' + id || destinos.indexOf(id) !== -1);
+        });
+        botonesTab.forEach(function (btn) {
+          btn.classList.toggle('activo', btn.getAttribute('href') === '#' + id);
         });
       }
     });
@@ -1952,7 +2002,7 @@ function indiceBuscador() {
     return { titulo: p.titulo[lang], resumen: p.resumen[lang], link: link };
   });
   var deLandings = ['landing_1', 'landing_2', 'landing_3'].map(function (k) {
-    return { titulo: 'Landing page — ' + i18n[lang][k + '_titulo'], resumen: i18n[lang][k + '_desc'], link: '#sistemas-landings' };
+    return { titulo: i18n[lang].landings_h2 + ' — ' + i18n[lang][k + '_titulo'], resumen: i18n[lang][k + '_desc'], link: '#landings' };
   });
   return dePosts.concat(deDemos, deLandings);
 }
